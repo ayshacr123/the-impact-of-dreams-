@@ -274,6 +274,13 @@ header {
  font-size:.75rem;
 }
 
+.site-logo {
+    width: 180px;
+    height: 65px;
+    object-fit: contain;
+    display: block;
+}
+
 /* ABOUT */
 .about { background:#eeece5; }
 .about-grid {
@@ -369,6 +376,77 @@ footer { background:var(--ink); color:white; padding:50px 0 25px; }
  .stats { flex-wrap:wrap; }
 }
 
+.footer-brand .site-logo {
+    width: 160px;
+    height: 60px;
+}
+
+/* Social Media Icons */
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #c5a46d;
+    border-radius: 50%;
+    color: #c5a46d;
+    font-size: 18px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background: #c5a46d;
+    color: #111;
+    transform: translateY(-4px);
+}
+
+.social-links svg {
+    width: 19px;
+    height: 19px;
+    fill: currentColor;
+}
+
+
+.social-links {
+    display: flex;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.social-links a {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #c5a46d;
+    border-radius: 50%;
+    color: #c5a46d;
+    transition: 0.3s ease;
+}
+
+.social-links a:hover {
+    background: #c5a46d;
+    color: #111;
+    transform: translateY(-4px);
+}
+
+.social-links svg {
+    width: 19px;
+    height: 19px;
+    fill: currentColor;
+}
+
+
 </style>
 
 </head>
@@ -379,11 +457,7 @@ footer { background:var(--ink); color:white; padding:50px 0 25px; }
 <div class="container nav">
 
 <a class="brand" href="#home">
-<div class="brand-mark">ID</div>
-<div class="brand-name">
-THE IMPACT
-<span>OF DREAMS</span>
-</div>
+<img src="logo.png" alt="The Impact Of Dreams Logo" class="site-logo">
 </a>
 
 <button class="menu-toggle"
@@ -777,16 +851,46 @@ Send Enquiry ↗
 <div class="footer-brand">
 
 <a class="brand" href="#home">
-<div class="brand-mark">ID</div>
-<div class="brand-name">
-THE IMPACT
-<span>OF DREAMS</span>
-</div>
+<img src="logo.png" alt="The Impact Of Dreams Logo" class="site-logo">
 </a>
 
 <p>
 Turning dreams into addresses. Thoughtful property guidance for the next chapter of your life.
 </p>
+
+<!-- SOCIAL MEDIA ICONS -->
+<div class="social-links">
+
+<a href="https://www.instagram.com/YOUR_USERNAME/"
+target="_blank" aria-label="Instagram">
+<svg viewBox="0 0 24 24">
+<path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/>
+</svg>
+</a>
+
+<a href="https://www.facebook.com/YOUR_USERNAME/"
+target="_blank" aria-label="Facebook">
+<svg viewBox="0 0 24 24">
+<path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4z"/>
+</svg>
+</a>
+
+<a href="https://www.linkedin.com/company/YOUR_USERNAME/"
+target="_blank" aria-label="LinkedIn">
+<svg viewBox="0 0 24 24">
+<path d="M5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM3.5 9h3v12h-3V9zm5 0h2.9v1.6h.1c.4-.8 1.4-1.9 3-1.9 3.2 0 3.8 2.1 3.8 4.8V21h-3v-6.7c0-1.6 0-3-1.9-3s-2.2 1.5-2.2 2.9V21h-3V9z"/>
+</svg>
+</a>
+
+<a href="https://wa.me/YOUR_PHONE_NUMBER"
+target="_blank" aria-label="WhatsApp">
+<svg viewBox="0 0 24 24">
+<path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L.2 24l6.5-1.7a11.8 11.8 0 0 0 5.4 1.3h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.1-1.2-6.1-3.5-8.3zM12.1 21.6a9.8 9.8 0 0 1-5-.0l-.4-.2-3.8 1 1-3.7-.3-.4a9.7 9.7 0 0 1-1.5-5.2 10 10 0 1 1 10 10zm5.5-7.5c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.6-.9-2.1-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.2.2 2 3.1 4.9 4.3.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.5-.3z"/>
+</svg>
+</a>
+
+</div>
+<!-- END SOCIAL MEDIA ICONS -->
 
 </div>
 
@@ -806,6 +910,7 @@ Turning dreams into addresses. Thoughtful property guidance for the next chapter
 
 </div>
 </footer>
+
 
 <script>
 document.getElementById("contactForm").addEventListener("submit", function(e) {
@@ -840,7 +945,7 @@ document.getElementById("contactForm").addEventListener("submit", function(e) {
     **The Impact Of Dreams**
   </row>
   <box padding={{left:4}} gap={2}>
-    <row align="center" gap={2}><icon name="file-code" color="#D6A64E"/> index.html <badge color="success">Main website</badge></row>
+    <row align="center" gap={2}><icon name="file-code" color="#D6A64E"/> The Impact Of dreams <badge color="success">Main website</badge></row>
   </box>
 </box>
 
