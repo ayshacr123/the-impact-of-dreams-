@@ -1,0 +1,851 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Impact Of Dreams | Real Estate</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #171916;
+  --gold: #b89a63;
+  --cream: #f7f5f0;
+  --white: #fff;
+  --muted: #73766f;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'DM Sans', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: min(1180px, calc(100% - 48px));
+  margin: auto;
+}
+
+.eyebrow {
+  font-size: .72rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.serif {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.12;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 22px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: .72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.btn:hover {
+  background: #9f814c;
+  transform: translateY(-2px);
+}
+
+.btn.outline {
+  background: transparent;
+  color: var(--ink);
+}
+
+header {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  width: 100%;
+  color: white;
+  border-bottom: 1px solid #ffffff35;
+}
+
+.nav {
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #d9c59b;
+  display: grid;
+  place-items: center;
+  color: #d9c59b;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+}
+
+.brand-name {
+  font-size: .82rem;
+  line-height: 1.2;
+  letter-spacing: .16em;
+  font-weight: 700;
+}
+
+.brand-name span {
+  display: block;
+  font-size: .58rem;
+  letter-spacing: .34em;
+  color: #d9c59b;
+  margin-top: 5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  font-size: .72rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.nav-links a:hover { color: #d9c59b; }
+
+.nav-cta {
+  border: 1px solid #d9c59b;
+  padding: 11px 16px;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  color: white;
+  font-size: 1.6rem;
+}
+
+.hero {
+  min-height: 760px;
+  height: 95vh;
+  max-height: 900px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(10,13,11,.78),
+    rgba(10,13,11,.36) 55%,
+    rgba(10,13,11,.08)),
+    url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=88')
+    center/cover;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding-top: 80px;
+  max-width: 720px;
+}
+
+.hero h1 {
+  font-size: clamp(3.3rem, 7vw, 6.6rem);
+  margin: 20px 0 24px;
+  letter-spacing: -.035em;
+  font-family: var(--serif);
+  line-height: 1.1;
+}
+
+.hero h1 em {
+  color: #d9c59b;
+}
+
+.hero p {
+  max-width: 520px;
+  color: #e8e8e3;
+  font-size: 1.02rem;
+  margin-bottom: 34px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hero .outline {
+  color: white;
+  border-color: #ffffff99;
+}
+
+.search-wrap {
+  position: relative;
+  z-index: 2;
+  margin-top: -65px;
+}
+
+.search-panel {
+  background: white;
+  box-shadow: 0 20px 60px #25251c18;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr auto;
+  gap: 16px;
+  align-items: end;
+}
+
+.field label {
+  display: block;
+  font-size: .65rem;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.field select, .field input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #e8e4da;
+  padding: 10px 2px;
+  background: white;
+  outline: none;
+}
+
+/* PROPERTY CARDS */
+.section { padding: 100px 0; }
+.section-head {
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ gap:30px;
+ margin-bottom:42px;
+}
+.section-head h2 { font-size:3rem; margin:12px 0; }
+.section-head p { max-width:390px; color:var(--muted); }
+
+.properties {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:24px;
+}
+.property { background:white; }
+.property-img { height:260px; position:relative; overflow:hidden; }
+.property-img img { width:100%; height:100%; object-fit:cover; }
+.tag {
+ position:absolute; top:18px; left:18px;
+ background:white; padding:7px 11px;
+ font-size:.65rem;
+}
+.property-info { padding:22px; }
+.property-type { color:var(--gold); font-size:.7rem; }
+.property h3 { font:500 1.5rem var(--serif); }
+.location { color:var(--muted); font-size:.82rem; }
+.property-meta {
+ display:flex; gap:15px; margin-top:18px;
+ border-top:1px solid #e8e4da; padding-top:15px;
+ font-size:.75rem;
+}
+
+/* ABOUT */
+.about { background:#eeece5; }
+.about-grid {
+ display:grid; grid-template-columns:1fr 1fr;
+ gap:70px; align-items:center;
+}
+.about-photo { height:500px; }
+.about-photo img { width:100%; height:100%; object-fit:cover; }
+.photo-accent { display:none; }
+.about-copy h2 { font-size:3.3rem; }
+.about-copy p { color:var(--muted); }
+.stats { display:flex; gap:30px; margin:30px 0; }
+.stat strong { display:block; font:2rem var(--serif); color:var(--gold); }
+.stat span { font-size:.7rem; text-transform:uppercase; }
+
+/* SERVICES */
+.services-grid {
+ display:grid; grid-template-columns:repeat(4,1fr);
+ gap:1px; background:#e8e4da;
+ border:1px solid #e8e4da;
+}
+.service { background:var(--cream); padding:30px 22px; }
+.service-icon { font-size:2rem; color:var(--gold); }
+.service h3 { font:1.4rem var(--serif); }
+.service p { color:var(--muted); font-size:.85rem; }
+
+/* STATEMENT */
+.statement {
+ background:var(--ink); color:white;
+ padding:100px 20px; text-align:center;
+}
+.statement h2 { font-size:3.5rem; max-width:850px; margin:20px auto; }
+.statement p { color:#bbb; margin-bottom:30px; }
+
+/* WHY US */
+.why-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:35px; }
+.why-item { border-top:1px solid var(--gold); padding-top:20px; }
+.why-item .num { color:var(--gold); font-size:.8rem; }
+.why-item h3 { font:1.5rem var(--serif); }
+.why-item p { color:var(--muted); font-size:.85rem; }
+
+/* CONTACT */
+.contact { background:#eeece5; }
+.contact-grid {
+ display:grid; grid-template-columns:.9fr 1.1fr;
+ gap:60px;
+}
+.contact-copy h2 { font-size:3rem; }
+.contact-copy p { color:var(--muted); }
+.contact-detail { margin-top:25px; }
+.contact-detail span {
+ display:block; color:var(--gold);
+ font-size:.7rem; text-transform:uppercase;
+}
+.contact-form { background:white; padding:35px; }
+.contact-form input,.contact-form select,
+.contact-form textarea {
+ width:100%; padding:12px 2px;
+ border:0; border-bottom:1px solid #e8e4da;
+ margin-bottom:20px;
+}
+.contact-form label {
+ font-size:.7rem; text-transform:uppercase;
+}
+.contact-form textarea { height:100px; }
+
+/* FOOTER */
+footer { background:var(--ink); color:white; padding:50px 0 25px; }
+.footer-top,.footer-bottom {
+ display:flex; justify-content:space-between; gap:25px;
+}
+.footer-brand p { max-width:300px; color:#bbb; }
+.footer-links { display:flex; gap:20px; }
+.footer-bottom {
+ border-top:1px solid #ffffff30;
+ margin-top:40px; padding-top:20px;
+ font-size:.75rem; color:#bbb;
+}
+
+@media(max-width:768px) {
+ .properties { grid-template-columns:1fr; }
+ .about-grid,.contact-grid { grid-template-columns:1fr; }
+ .services-grid { grid-template-columns:1fr 1fr; }
+ .why-grid { grid-template-columns:1fr; }
+ .section-head { display:block; }
+ .section-head p { margin-top:15px; }
+ .nav-links { display:none; }
+ .menu-toggle { display:block; }
+ .footer-top,.footer-bottom { flex-direction:column; }
+ .footer-links { flex-wrap:wrap; }
+ .hero h1 { font-size:3.3rem; }
+ .search-panel { grid-template-columns:1fr; }
+ .stats { flex-wrap:wrap; }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+
+<a class="brand" href="#home">
+<div class="brand-mark">ID</div>
+<div class="brand-name">
+THE IMPACT
+<span>OF DREAMS</span>
+</div>
+</a>
+
+<button class="menu-toggle"
+onclick="document.querySelector('.nav-links').classList.toggle('open')">
+☰
+</button>
+
+<nav class="nav-links">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#properties">Properties</a>
+<a href="#services">Services</a>
+<a href="#contact" class="nav-cta">Get in touch</a>
+</nav>
+
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div class="container hero-content">
+
+<div class="eyebrow">A better way to find your place</div>
+
+<h1>
+Where your<br>
+<em>dreams</em> find a home.
+</h1>
+
+<p>
+Thoughtful property guidance. Exceptional spaces.
+A real estate experience built around what matters most to you.
+</p>
+
+<div class="hero-actions">
+<a class="btn" href="#properties">Explore properties ↗</a>
+<a class="btn outline" href="#about">Discover our story</a>
+</div>
+
+</div>
+</section>
+
+<div class="container search-wrap">
+<form class="search-panel" id="searchForm">
+
+<div class="field">
+<label>Find your place</label>
+<input id="keyword" placeholder="City or neighbourhood">
+</div>
+
+<div class="field">
+<label>I'm looking to</label>
+<select id="purpose">
+<option value="Any">Buy or rent</option>
+<option>Buy</option>
+<option>Rent</option>
+</select>
+</div>
+
+<div class="field">
+<label>Property type</label>
+<select id="kind">
+<option value="Any">Any property</option>
+<option>Villa</option>
+<option>Apartment</option>
+<option>Townhouse</option>
+</select>
+</div>
+
+<button class="btn" type="submit">Search ↗</button>
+
+</form>
+</div>
+
+<!-- FEATURED PROPERTIES -->
+<section class="section" id="properties">
+<div class="container">
+
+<div class="section-head">
+<div>
+<div class="eyebrow">Curated opportunities</div>
+<h2 class="serif">Featured properties</h2>
+</div>
+<p>Explore inspiring spaces. Every property has the potential to become part of your next chapter.</p>
+</div>
+
+<div class="properties">
+
+<article class="property">
+<div class="property-img">
+<img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=85" alt="Luxury villa">
+<span class="tag">Featured · Buy</span>
+</div>
+<div class="property-info">
+<div class="property-type">Contemporary villa</div>
+<h3>Modern Family Residence</h3>
+<div class="location">Riyadh, Saudi Arabia</div>
+<div class="property-meta">
+<span>4 Beds</span>
+<span>4 Baths</span>
+<span>Garden</span>
+</div>
+</div>
+</article>
+
+<article class="property">
+<div class="property-img">
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85" alt="Luxury apartment">
+<span class="tag">Featured · Rent</span>
+</div>
+<div class="property-info">
+<div class="property-type">Luxury apartment</div>
+<h3>Elegant City Living</h3>
+<div class="location">Riyadh, Saudi Arabia</div>
+<div class="property-meta">
+<span>2 Beds</span>
+<span>2 Baths</span>
+<span>City Views</span>
+</div>
+</div>
+</article>
+
+<article class="property">
+<div class="property-img">
+<img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85" alt="Modern townhouse">
+<span class="tag">Featured · Buy</span>
+</div>
+<div class="property-info">
+<div class="property-type">Contemporary townhouse</div>
+<h3>A Calm Retreat</h3>
+<div class="location">Riyadh, Saudi Arabia</div>
+<div class="property-meta">
+<span>3 Beds</span>
+<span>3 Baths</span>
+<span>Modern Design</span>
+</div>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+
+<!-- ABOUT US -->
+<section class="section about" id="about">
+<div class="container about-grid">
+
+<div class="about-photo">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=85" alt="Luxury interior">
+<div class="photo-accent"></div>
+</div>
+
+<div class="about-copy">
+<div class="eyebrow">A name built on possibility</div>
+
+<h2 class="serif">
+Every dream deserves the right address.
+</h2>
+
+<p>
+At The Impact Of Dreams, we believe real estate is about more than property. It is about people, ambitions and possibilities that make a place meaningful.
+</p>
+
+<p>
+Our approach is personal, considered and focused on helping you move forward with clarity — whether you are finding a home, making an investment or planning your next move.
+</p>
+
+<div class="stats">
+<div class="stat">
+<strong>01</strong>
+<span>Personal approach</span>
+</div>
+
+<div class="stat">
+<strong>100%</strong>
+<span>Client focused</span>
+</div>
+
+<div class="stat">
+<strong>∞</strong>
+<span>Possibilities</span>
+</div>
+</div>
+
+<a class="btn outline" href="#contact">
+Contact Us ↗
+</a>
+</div>
+</div>
+</section>
+
+
+<!-- SERVICES -->
+<section class="section" id="services">
+<div class="container">
+
+<div class="section-head">
+<div>
+<div class="eyebrow">How we help</div>
+<h2 class="serif">Property, made personal.</h2>
+</div>
+
+<p>
+From the first conversation to the final handover, we make each step clear and simple.
+</p>
+</div>
+
+<div class="services-grid">
+
+<div class="service">
+<div class="service-icon">⌂</div>
+<h3>Buy a Property</h3>
+<p>Find a home or investment that aligns with your priorities and plans.</p>
+</div>
+
+<div class="service">
+<div class="service-icon">↗</div>
+<h3>Sell a Property</h3>
+<p>Present your property thoughtfully and connect with the right audience.</p>
+</div>
+
+<div class="service">
+<div class="service-icon">⌑</div>
+<h3>Rent a Home</h3>
+<p>Discover a space that fits your lifestyle, location and budget.</p>
+</div>
+
+<div class="service">
+<div class="service-icon">◇</div>
+<h3>Property Guidance</h3>
+<p>Get clear and practical support as you explore your real estate options.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- LUXURY QUOTE -->
+<section class="statement">
+<div class="container">
+
+<div class="eyebrow">The Impact Of Dreams</div>
+
+<h2 class="serif">
+A place is more than where you live.
+It's where life happens.
+</h2>
+
+<p>
+Let us help you find the space for your next beginning.
+</p>
+
+<a href="#contact" class="btn">
+Start a Conversation ↗
+</a>
+
+</div>
+</section>
+
+
+<!-- WHY CHOOSE US -->
+<section class="section">
+<div class="container">
+
+<div class="section-head">
+<div>
+<div class="eyebrow">The difference</div>
+<h2 class="serif">A thoughtful experience, at every step.</h2>
+</div>
+</div>
+
+<div class="why-grid">
+
+<div class="why-item">
+<div class="num">01 / PERSONAL</div>
+<h3>We Listen First</h3>
+<p>Your priorities shape the search. We take time to understand what home and opportunity mean to you.</p>
+</div>
+
+<div class="why-item">
+<div class="num">02 / TRANSPARENT</div>
+<h3>Clarity You Can Trust</h3>
+<p>We aim to make the process straightforward, with clear communication and considered guidance.</p>
+</div>
+
+<div class="why-item">
+<div class="num">03 / COMMITTED</div>
+<h3>Here for Your Next Step</h3>
+<p>From the first enquiry to the important details, our focus stays on helping you move forward.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+<div class="container contact-grid">
+
+<div class="contact-copy">
+
+<div class="eyebrow">Let's make it happen</div>
+
+<h2 class="serif">
+Your next chapter starts with a conversation.
+</h2>
+
+<p>
+Tell us what you are looking for. Whether you are buying, selling or renting, we would love to hear from you.
+</p>
+
+<div class="contact-detail">
+<span>Email</span>
+<strong>hello@theimpactofdreams.com</strong>
+</div>
+
+<div class="contact-detail">
+<span>Phone / WhatsApp</span>
+<strong>+966 XX XXX XXXX</strong>
+</div>
+
+<div class="contact-detail">
+<span>Office</span>
+<strong>Riyadh, Saudi Arabia</strong>
+</div>
+
+</div>
+
+
+<form class="contact-form" id="contactForm">
+
+<div class="eyebrow">Enquiry form</div>
+
+<h3 class="serif" style="font-size:1.8rem;margin:10px 0 25px">
+How can we help?
+</h3>
+
+<div class="form-row">
+<div>
+<label for="name">Your name</label>
+<input id="name" required placeholder="Full name">
+</div>
+
+<div>
+<label for="email">Email address</label>
+<input id="email" type="email" required placeholder="you@example.com">
+</div>
+</div>
+
+<div class="form-row">
+<div>
+<label for="phone">Phone number</label>
+<input id="phone" placeholder="+966">
+</div>
+
+<div>
+<label for="interest">I'm interested in</label>
+<select id="interest">
+<option>Buying a property</option>
+<option>Renting a property</option>
+<option>Selling a property</option>
+<option>Property guidance</option>
+</select>
+</div>
+</div>
+
+<label for="message">Your message</label>
+<textarea id="message" placeholder="Tell us what you are looking for..."></textarea>
+
+<button class="btn" type="submit">
+Send Enquiry ↗
+</button>
+
+</form>
+</div>
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+
+<div class="footer-top">
+
+<div class="footer-brand">
+
+<a class="brand" href="#home">
+<div class="brand-mark">ID</div>
+<div class="brand-name">
+THE IMPACT
+<span>OF DREAMS</span>
+</div>
+</a>
+
+<p>
+Turning dreams into addresses. Thoughtful property guidance for the next chapter of your life.
+</p>
+
+</div>
+
+<div class="footer-links">
+<a href="#about">Our Story</a>
+<a href="#properties">Properties</a>
+<a href="#services">Services</a>
+<a href="#contact">Contact</a>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+<span>© 2026 The Impact Of Dreams. All rights reserved.</span>
+<span>Turning Dreams Into Addresses.</span>
+</div>
+
+</div>
+</footer>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const phone = document.getElementById("phone").value;
+  const interest = document.getElementById("interest").value;
+  const message = document.getElementById("message").value;
+
+  const subject = encodeURIComponent("Property Enquiry");
+  const body = encodeURIComponent(
+    "Name: " + name +
+    "\nEmail: " + email +
+    "\nPhone: " + phone +
+    "\nInterest: " + interest +
+    "\nMessage: " + message
+  );
+
+  window.location.href =
+    "mailto:hello@theimpactofdreams.com?subject=" +
+    subject + "&body=" + body;
+});
+</script>
+```
+
+
+<box border radius="lg" padding={3} gap={2}>
+  <row align="center" gap={2}>
+    <icon name="folder" color="#D6A64E" size="xl"/>
+    **The Impact Of Dreams**
+  </row>
+  <box padding={{left:4}} gap={2}>
+    <row align="center" gap={2}><icon name="file-code" color="#D6A64E"/> index.html <badge color="success">Main website</badge></row>
+  </box>
+</box>
+
+
+
+</body>
+</html>
+
